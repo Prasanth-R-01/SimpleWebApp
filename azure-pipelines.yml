@@ -12,10 +12,17 @@ pool:
 steps:
 - task: NuGetToolInstaller@1
 
-- task: NuGetCommand@2
-  inputs:
-    restoreSolution: '$(solution)'
+# - task: NuGetCommand@2
+#   inputs:
+#     restoreSolution: '$(solution)'
     
+- task: UseDotNet@2
+  inputs:
+    packageType: sdk
+    version: '8.x.x'  # match your .NET version
+
+- script: dotnet restore
+
 - task: DotNetCoreCLI@2
   inputs:
     command: 'build'
